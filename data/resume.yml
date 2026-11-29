@@ -255,7 +255,7 @@ projects:
         href: https://github.com/parksehyn/GAGYEOL_BACKEND
     images:
       - src: assets/gagyeol-architecture.png
-        caption: 규정 문서 인덱싱과 증빙 처리 흐름.
+        caption: 서비스 구성. 백엔드 모듈과 외부 AI 서비스·저장소의 연결.
     details:
       - title: 규정 문서 파싱과 청킹 (RAG 인덱싱)
         problem: 회계 규정 문서가 텍스트 PDF, 스캔 PDF, 엑셀 등 서로 다른 형식으로 되어 있어 그대로는 검색할 수 없었습니다.
