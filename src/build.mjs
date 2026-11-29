@@ -123,6 +123,7 @@ const TECH_ICONS = {
   'Ollama': { slug: 'ollama' },
   'MySQL': { slug: 'mysql' },
   'MongoDB': { slug: 'mongodb' },
+  'AWS (EC2 · RDS)': { slug: 'amazonwebservices', color: 'FF9900' },
   'OpenSearch': { slug: 'opensearch' },
   'Upstage API': { glyph: 'doc' },
   'EXAONE': { glyph: 'agent' },

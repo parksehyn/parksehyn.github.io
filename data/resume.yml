@@ -95,9 +95,9 @@ skills:
   - group: Database
     items: [PostgreSQL, pgvector, MongoDB, OpenSearch]
   - group: Infra · CI/CD
-    items: [Docker, Kubernetes, Kustomize, GitHub Actions, GitLab CI, Jenkins, Nexus, Harbor, Trivy]
+    items: [AWS (EC2 · RDS), Docker, Kubernetes, GitHub Actions, GitLab CI, Jenkins, Nexus, Harbor, Trivy]
   - group: Observability
-    items: [OpenTelemetry, Prometheus, Grafana, Tempo]
+    items: [OpenTelemetry, Prometheus, Grafana]
   - group: AI · LLM
     items: [Gemini (Vertex AI), OpenAI API, Voyage AI, Upstage API, Ollama]
 
