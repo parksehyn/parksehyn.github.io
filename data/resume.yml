@@ -108,7 +108,6 @@ experience:
         period: 2026.09 – 2026.10
         role: 통합·데이터포털 운영시스템 — 콘텐츠 마당 백엔드 담당
         summary: 통합포털·데이터포털·운영시스템 3개 서버에 걸친 콘텐츠 마당(공지사항·자료실·FAQ·팝업 배너·1:1 문의·활용 사례) 백엔드를 설계·구현했습니다.
-        meta: [PR 34건 병합, 설계 결정 기록 66건]
         tech: [Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, Kubernetes, pytest, GitHub Actions, Harbor, Trivy]
         highlights:
           - 3개 서버에 걸친 콘텐츠 마당 6개 게시판 백엔드 설계·구현, 운영시스템이 두 포털을 저장 없이 관리하도록 중계 API 구현
@@ -314,7 +313,27 @@ projects:
     links:
       - label: GitHub
         href: https://github.com/parksehyn/DANSPEC_BACKEND
-    details: []
+    details:
+      - title: 활동 정보 수집과 맞춤 추천
+        problem: 교내 공지사항과 대외활동 사이트에 활동 정보가 흩어져 있어 한눈에 찾기 어려웠습니다.
+        solution:
+          - 무거운 수집 작업은 별도의 Python 크롤링 서버(컨테이너)로 분리해, Spring Boot 메인 서버는 사용자 요청 처리에 집중하도록 구성
+          - 수집한 활동을 공모전·대외활동·교내 카테고리와 캠퍼스·대상 단과대학으로 정리하고, 출처별 고유 ID에 유니크 제약을 둬 같은 활동이 중복 저장되지 않도록 처리
+          - 카테고리·단과대학 필터 검색 API를 만들고, 로그인한 사용자에게는 희망 직무(1~3순위)·전공·단과대학·캠퍼스 일치도에 가중치를 둔 점수로 관련 높은 순 정렬
+          - 홈 화면에는 카테고리별로 관련도가 가장 높은 활동을 하나씩 추천
+        result: ""
+      - title: 팀 모집·지원과 실시간 알림
+        problem: ""
+        solution:
+          - 활동에 연결된 팀 모집글과 지원서의 작성·수정·취소, 모집자의 승인·거절 API 구현
+          - 승인·거절 결과를 DB에 저장한 뒤 지원자가 접속 중이면 SSE로 바로 알리고, 접속 중이 아니면 알림 탭에서 확인하도록 구성
+        result: ""
+      - title: CI/CD와 배포 구성
+        problem: ""
+        solution:
+          - GitHub에 코드를 올리면 웹훅으로 Jenkins가 빌드를 시작하고, Docker 이미지로 만들어 AWS EC2에 배포하도록 구성
+          - DB는 Amazon RDS(MySQL)로 분리
+        result: 코드를 올리면 빌드부터 배포까지 자동으로 진행
     images:
       - src: assets/danspec-architecture.png
         caption: CI/CD와 서버 구성.
