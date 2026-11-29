@@ -105,7 +105,7 @@ skills:
 experience:
   - company: 퍼블릭에이아이
     period: 2026.09 – 재직 중
-    role: 기술개발팀·연구원 (R&D 인턴)
+    role: 기술개발팀 플랫폼챕터·연구원 (R&D 인턴)
     projects:
       # slug와 details가 있으면 /work/<slug>/ 상세 페이지가 만들어집니다.
       - slug: jntp-content
