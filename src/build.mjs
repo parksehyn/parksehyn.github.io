@@ -64,15 +64,18 @@ ${body}
 function header() {
   const p = data.profile;
   const contacts = list(p.contacts).filter((c) => has(c.value));
-  return `<header class="hero">
+  const introItem = (t) => (typeof t === 'string' ? `<p>${md(t)}</p>` : `<div class="intro-item"><h3>${md(t.title)}</h3>${has(t.body) ? `<p>${md(t.body)}</p>` : ''}</div>`);
+  return `<p class="eyebrow">Intro</p>
+<header class="hero">
   <div class="hero-text">
-    <h1>${esc(p.name)}</h1>
+    <h1>안녕하세요, ${esc(p.name)}입니다.</h1>
     ${has(p.role) ? `<p class="role">${esc(p.role)}</p>` : ''}
     ${contacts.length ? `<dl class="contacts">${contacts.map((c) => `<dt>${esc(c.label)}</dt><dd>${has(c.href) ? `<a href="${esc(c.href)}">${esc(c.value)}</a>` : esc(c.value)}</dd>`).join('')}</dl>` : ''}
   </div>
   ${has(p.photo) ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.name)} 사진" width="150" height="200">` : ''}
 </header>
-${has(p.intro) ? `<div class="intro">${list(p.intro).map((t) => `<p>${md(t)}</p>`).join('')}</div>` : ''}`;
+<hr class="hero-rule">
+${has(p.intro) ? `<div class="intro">${list(p.intro).map(introItem).join('')}</div>` : ''}`;
 }
 
 const education = (items = data.education) =>

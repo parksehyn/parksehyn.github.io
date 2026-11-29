@@ -36,13 +36,16 @@ main.wrap { padding-block: 88px 40px; }
 /* header */
 .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
 .hero-text { min-width: 0; }
-h1 { font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+h1 { font-size: 32px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; }
 .role { margin-top: 6px; color: var(--ink-2); font-size: 16px; }
 .contacts { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 12px; margin-top: 28px; font-size: 14px; }
 .contacts dt { color: var(--ink-3); }
 .contacts dd { margin: 0; min-width: 0; }
 .photo { width: 150px; height: 200px; object-fit: cover; border-radius: 6px; flex: none; background: var(--chip); }
-.intro { margin-top: 36px; display: grid; gap: 6px; color: var(--ink-2); max-width: 62ch; }
+.eyebrow { font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: var(--line); margin-bottom: 20px; }
+.hero-rule { border: 0; border-top: 2px solid var(--ink); margin: 28px 0 0; }
+.intro { margin-top: 28px; display: grid; gap: 20px; color: var(--ink-2); }
+.intro-item h3 { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; margin-bottom: 6px; }
 
 /* sections */
 section { margin-top: 72px; }
