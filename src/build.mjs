@@ -70,7 +70,7 @@ function header() {
     ${has(p.role) ? `<p class="role">${esc(p.role)}</p>` : ''}
     ${contacts.length ? `<dl class="contacts">${contacts.map((c) => `<dt>${esc(c.label)}</dt><dd>${has(c.href) ? `<a href="${esc(c.href)}">${esc(c.value)}</a>` : esc(c.value)}</dd>`).join('')}</dl>` : ''}
   </div>
-  ${has(p.photo) ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.name)} 사진" width="132" height="176">` : ''}
+  ${has(p.photo) ? `<img class="photo" src="${esc(p.photo)}" alt="${esc(p.name)} 사진" width="150" height="200">` : ''}
 </header>
 ${has(p.intro) ? `<div class="intro">${list(p.intro).map((t) => `<p>${md(t)}</p>`).join('')}</div>` : ''}`;
 }
