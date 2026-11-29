@@ -93,6 +93,10 @@ a.plain { border: 0; }
 .project:first-of-type { border-top: 0; padding-top: 0; }
 .ptitle { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 .ptitle a { border: 0; }
+.xsum { margin-top: 6px; }
+.xlist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; }
+.xlist li { display: flex; justify-content: space-between; gap: 12px; }
+.xlist li span { color: var(--ink-3); font-size: 14px; white-space: nowrap; }
 .ptitle.big { font-size: 32px; }
 .picon { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; flex: none; }
 .ptitle.big .picon { width: 40px; height: 40px; border-radius: 10px; }
