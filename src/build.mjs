@@ -202,16 +202,16 @@ function projectCard(p) {
 
 const index = page({
   title: `${data.profile.name} | ${data.profile.role}`,
-  description: list(data.profile.intro)[0] || '',
+  description: ((t) => (typeof t === 'string' ? t : [t?.title, t?.body].filter(has).join(' ')))(list(data.profile.intro)[0]) || '',
   body: [
     header(),
+    section('experience', '경력', experience()),
     section('education', '학력', education()),
     section('military', '병역', education(data.military)),
     section('awards', '수상', plainList(data.awards)),
     section('certs', '자격 · 어학', plainList(data.certs)),
     section('activities', '활동', activities()),
     section('skills', '기술', skills()),
-    section('experience', '경력', experience()),
     section('projects', '프로젝트', projects.map(projectCard).join('')),
   ].join('\n'),
 });
