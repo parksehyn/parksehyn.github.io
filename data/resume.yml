@@ -85,9 +85,9 @@ activities:
 # 목록에 없는 기술은 아이콘 없이 이름만 표시됩니다.
 skills:
   - group: Backend
-    items: [Python, FastAPI, Java, Spring Boot, SQLAlchemy]
+    items: [Python, FastAPI, Java, Spring Boot]
   - group: Database
-    items: [PostgreSQL, pgvector, SQL]
+    items: [PostgreSQL, pgvector, MongoDB, OpenSearch]
   - group: Infra · CI/CD
     items: [Docker, Kubernetes, Kustomize, GitHub Actions, GitLab CI, Jenkins, Nexus, Harbor, Trivy]
   - group: Observability
