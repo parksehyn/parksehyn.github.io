@@ -253,6 +253,9 @@ projects:
     links:
       - label: GitHub
         href: https://github.com/parksehyn/GAGYEOL_BACKEND
+    images:
+      - src: assets/gagyeol-architecture.png
+        caption: 규정 문서 인덱싱과 증빙 처리 흐름.
     details:
       - title: 규정 문서 파싱과 청킹 (RAG 인덱싱)
         problem: 회계 규정 문서가 텍스트 PDF, 스캔 PDF, 엑셀 등 서로 다른 형식으로 되어 있어 그대로는 검색할 수 없었습니다.
@@ -275,29 +278,29 @@ projects:
           - GitHub Actions CI에 정적 검사, 테스트, CVE 취약점 검사를 묶고 하나라도 실패하면 배포가 막히도록 구성
         result: ""
 
-  - slug: jigeum
-    title: 지금참여
-    icon: assets/jigeum-icon.png
-    period: 2026.05 – 2026.06
-    meta: [팀 3인, 팀장, 백엔드·AI]
-    summary: 국회 의안·국민동의청원·입법예고 공공데이터를 한곳에 모아, 관심사 맞춤 추천과 AI 분석·챗봇을 제공하는 정치 참여 플랫폼. 오픈소스SW기초 수업 프로젝트.
-    tech: [Java, Spring Boot, Spring Batch, PostgreSQL, pgvector, EXAONE 3.5, Ollama, SSE]
+  - slug: slink
+    title: Slink
+    period: 2026.03 – 2026.08
+    meta: [개인 프로젝트, 교내 SW EXPERT]
+    summary: 교내 클라우드와 Colab GPU·외부 Jupyter·HTTP API 등 흩어진 컴퓨팅 자원을 하나의 모델로 연결하는 플랫폼.
+    tech: [Java, Spring Boot, Python]
     highlights:
-      - Spring Batch로 공공데이터를 수집·임베딩하고, pgvector 코사인 유사도 기반 추천과 마감 임박도 재정렬 구현
-      - 프레임워크 없이 Planner-Executor + ReAct 에이전트를 직접 구현해 로컬 EXAONE 3.5(Ollama)로 구동, 응답을 SSE로 스트리밍
+      - 외부 자원을 들여오는 기능과 내부 서비스를 내보내는 기능의 연결 구조가 같다는 점을 발견해 하나로 통합
+      - 주소 발급부터 접근 권한·사용 기간까지 한 곳에서 관리해, 학생들이 환경 설정 대신 개발과 실습에 집중하도록 구성
     links:
       - label: GitHub
-        href: https://github.com/dku-jigeum/BE
+        href: https://github.com/parksehyn/slink
     images:
-      - src: assets/jigeum-detail.jpg
-        caption: 의안 상세 화면 시안. AI 요약과 개인별 영향 분석을 보여줍니다.
+      - src: assets/slink-architecture.png
+        caption: Relay와 Agent, DNS 응답기의 구성.
     details:
-      - title: 추천과 에이전트 응답
-        problem: ""
+      - title: 흩어진 자원을 하나로 연결
+        problem: 학생들은 서비스를 만들어도 매번 바뀌는 내부 주소를 전달해야 했고, GPU가 부족하면 외부 자원을 개인 환경에서 따로 써야 해 개발보다 환경 구축에 더 오랜 시간을 썼습니다.
         solution:
-          - Spring Batch로 데이터 수집·처리, pgvector 코사인 유사도 기반 추천과 마감 임박도 재정렬
-          - Planner-Executor 구조의 ReAct 에이전트를 로컬 EXAONE 모델로 구동하고, 응답을 SSE로 스트리밍
-        result: ""
+          - 외부 자원을 들여오는 기능과 내부 서비스를 내보내는 기능을 각각 만든 뒤, 두 기능의 연결 구조가 같다는 점을 발견해 하나의 모델로 통합
+          - 내부 도메인 이름을 해석하는 DNS 응답기를 직접 구현해, 바뀌는 주소 대신 고정된 이름으로 접근하도록 구성
+          - 주소 발급, 접근 권한, 사용 기간을 한 곳에서 관리
+        result: 학생들이 환경 설정 대신 개발과 실습에 집중할 수 있게 됨
 
   - slug: danspec
     title: DANSPEC
@@ -312,24 +315,32 @@ projects:
       - label: GitHub
         href: https://github.com/parksehyn/DANSPEC_BACKEND
     details: []
+    images:
+      - src: assets/danspec-architecture.png
+        caption: CI/CD와 서버 구성.
 
-  - slug: slink
-    title: Slink
-    period: 2026.03 – 2026.08
-    meta: [개인 프로젝트, 교내 SW EXPERT]
-    summary: 교내 클라우드와 Colab GPU·외부 Jupyter·HTTP API 등 흩어진 컴퓨팅 자원을 하나의 모델로 연결하는 플랫폼.
-    tech: [Java, Spring Boot, Python]
+  - slug: jigeum
+    title: 지금참여
+    icon: assets/jigeum-icon.png
+    period: 2026.05 – 2026.06
+    meta: [팀 3인, 팀장, 백엔드·AI]
+    summary: 국회 의안·국민동의청원·입법예고 공공데이터를 한곳에 모아, 관심사 맞춤 추천과 AI 분석·챗봇을 제공하는 정치 참여 플랫폼. 오픈소스SW기초 수업 프로젝트.
+    tech: [Java, Spring Boot, Spring Batch, PostgreSQL, pgvector, EXAONE 3.5, Ollama, SSE]
     highlights:
-      - 외부 자원을 들여오는 기능과 내부 서비스를 내보내는 기능의 연결 구조가 같다는 점을 발견해 하나로 통합
-      - 주소 발급부터 접근 권한·사용 기간까지 한 곳에서 관리해, 학생들이 환경 설정 대신 개발과 실습에 집중하도록 구성
+      - Spring Batch로 공공데이터를 수집·임베딩하고, pgvector 코사인 유사도 기반 추천과 마감 임박도 재정렬 구현
+      - 프레임워크 없이 Planner-Executor + ReAct 에이전트를 직접 구현해 로컬 EXAONE 3.5(Ollama)로 구동, 응답을 SSE로 스트리밍
     links:
       - label: GitHub
-        href: https://github.com/parksehyn/slink
+        href: https://github.com/dku-jigeum/BE
+    images:
+      - src: assets/jigeum-architecture.png
+        caption: 데이터 수집부터 추천, 에이전트 응답까지의 흐름.
+      - src: assets/jigeum-detail.jpg
+        caption: 의안 상세 화면 시안. AI 요약과 개인별 영향 분석을 보여줍니다.
     details:
-      - title: 흩어진 자원을 하나로 연결
-        problem: 학생들은 서비스를 만들어도 매번 바뀌는 내부 주소를 전달해야 했고, GPU가 부족하면 외부 자원을 개인 환경에서 따로 써야 해 개발보다 환경 구축에 더 오랜 시간을 썼습니다.
+      - title: 추천과 에이전트 응답
+        problem: ""
         solution:
-          - 외부 자원을 들여오는 기능과 내부 서비스를 내보내는 기능을 각각 만든 뒤, 두 기능의 연결 구조가 같다는 점을 발견해 하나의 모델로 통합
-          - 내부 도메인 이름을 해석하는 DNS 응답기를 직접 구현해, 바뀌는 주소 대신 고정된 이름으로 접근하도록 구성
-          - 주소 발급, 접근 권한, 사용 기간을 한 곳에서 관리
-        result: 학생들이 환경 설정 대신 개발과 실습에 집중할 수 있게 됨
+          - Spring Batch로 데이터 수집·처리, pgvector 코사인 유사도 기반 추천과 마감 임박도 재정렬
+          - Planner-Executor 구조의 ReAct 에이전트를 로컬 EXAONE 모델로 구동하고, 응답을 SSE로 스트리밍
+        result: ""
