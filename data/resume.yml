@@ -229,6 +229,7 @@ projects:
 
   - slug: gagyeol
     title: 가결
+    icon: assets/gagyeol-icon.png
     period: 2026.03 – 2026.05
     meta: [캡스톤, 백엔드·인프라]
     summary: 학생회 사무부장으로 예산·증빙 서류를 관리하며 겪은 반복 작업에서 출발한 지출결의서 AI 자동화 시스템. 규정 문서와 영수증을 읽어 양식지를 채우고 다단계 결재까지 처리하며, 학생회 업무에 실제 적용했습니다.
@@ -263,6 +264,7 @@ projects:
 
   - slug: jigeum
     title: 지금참여
+    icon: assets/jigeum-icon.png
     period: 2026.05 – 2026.06
     meta: [팀 3인, 팀장, 백엔드·AI]
     summary: 국회 의안·국민동의청원·입법예고 공공데이터를 한곳에 모아, 관심사 맞춤 추천과 AI 분석·챗봇을 제공하는 정치 참여 플랫폼. 오픈소스SW기초 수업 프로젝트.
