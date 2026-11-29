@@ -275,6 +275,9 @@ projects:
     links:
       - label: GitHub
         href: https://github.com/dku-jigeum/BE
+    images:
+      - src: assets/jigeum-detail.jpg
+        caption: 의안 상세 화면 시안. AI 요약과 개인별 영향 분석을 보여줍니다.
     details:
       - title: 추천과 에이전트 응답
         problem: ""
