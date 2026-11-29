@@ -7,6 +7,9 @@ profile:
   role: Backend · Infra Engineer
   photo: assets/photo.jpg
   contacts:
+    - label: Birth
+      value: 2002. 04. 29
+      href:
     - label: Email
       value: dhaprk0429@naver.com
       href: mailto:dhaprk0429@naver.com
