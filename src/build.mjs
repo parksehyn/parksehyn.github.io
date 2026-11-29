@@ -177,15 +177,34 @@ const expProject = (p) => {
 };
 const expProjects = () => list(data.experience).flatMap((x) => list(x.projects).map((p) => ({ ...p, company: x.company })));
 
+// 경력: 회사 · 기간 · 직위와 참여 프로젝트 이름만 짧게. 프로젝트 내용은 프로젝트 구역에 카드로 나온다.
 const experience = () =>
   list(data.experience)
     .map((x) =>
       row(
-        `<h3 class="company">${esc(x.company)}</h3><span>${esc(x.period)}</span>${has(x.role) ? `<span class="xrole">${esc(x.role)}</span>` : ''}`,
-        list(x.projects).map(expProject).join('')
+        `<span>${esc(x.period)}</span>`,
+        `<h3 class="company">${esc(x.company)}</h3>${has(x.role) ? `<p class="sub">${esc(x.role)}</p>` : ''}${has(x.summary) ? `<p class="xsum">${md(x.summary)}</p>` : ''}${
+          has(x.projects)
+            ? `<ul class="xlist">${list(x.projects).map((p) => `<li><a href="#work-${esc(p.slug)}">${esc(p.title)}</a><span>${esc(p.period || '')}</span></li>`).join('')}</ul>`
+            : ''
+        }`
       )
     )
     .join('');
+
+// 실무 프로젝트 카드: 프로젝트 구역 맨 위에 회사 표시와 함께 나온다.
+function workCard(p) {
+  const href = expHasDetail(p) ? `work/${esc(p.slug)}/` : '';
+  const meta = [p.company, p.period, p.role].filter(has);
+  return `<article class="project" id="work-${esc(p.slug)}">
+  <h3 class="ptitle">${href ? `<a href="${href}">${esc(p.title)}</a>` : esc(p.title)}</h3>
+  ${meta.length ? `<p class="meta">${join_(meta, ' | ')}</p>` : ''}
+  ${has(p.summary) ? `<p class="summary">${md(p.summary)}</p>` : ''}
+  ${chips(p.tech)}
+  ${bullets(p.highlights || p.items)}
+  ${href ? `<p class="links"><a href="${href}">자세히 보기 →</a></p>` : ''}
+</article>`;
+}
 
 function projectCard(p) {
   const icon = has(p.icon) ? `<img class="picon" src="${esc(p.icon)}" alt="" width="28" height="28">` : '';
@@ -212,7 +231,7 @@ const index = page({
     section('certs', '자격 · 어학', plainList(data.certs)),
     section('activities', '활동', activities()),
     section('skills', '기술', skills()),
-    section('projects', '프로젝트', projects.map(projectCard).join('')),
+    section('projects', '프로젝트', expProjects().map(workCard).join('') + projects.map(projectCard).join('')),
   ].join('\n'),
 });
 
