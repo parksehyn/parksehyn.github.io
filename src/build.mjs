@@ -65,8 +65,7 @@ function header() {
   const p = data.profile;
   const contacts = list(p.contacts).filter((c) => has(c.value));
   const introItem = (t) => (typeof t === 'string' ? `<p>${md(t)}</p>` : `<div class="intro-item"><h3>${md(t.title)}</h3>${has(t.body) ? `<p>${md(t.body)}</p>` : ''}</div>`);
-  return `<p class="eyebrow">Intro</p>
-<header class="hero">
+  return `<header class="hero">
   <div class="hero-text">
     <h1>안녕하세요, ${esc(p.name)}입니다.</h1>
     ${has(p.role) ? `<p class="role">${esc(p.role)}</p>` : ''}
