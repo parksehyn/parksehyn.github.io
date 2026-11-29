@@ -122,6 +122,8 @@ const TECH_ICONS = {
   'Voyage AI': { glyph: 'vector' },
   'Ollama': { slug: 'ollama' },
   'MySQL': { slug: 'mysql' },
+  'MongoDB': { slug: 'mongodb' },
+  'OpenSearch': { slug: 'opensearch' },
   'Upstage API': { glyph: 'doc' },
   'EXAONE': { glyph: 'agent' },
   'BM25 하이브리드 검색': { glyph: 'search' },
