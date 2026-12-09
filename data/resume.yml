@@ -26,7 +26,7 @@ profile:
     - title: 가장 높은 점수가 항상 좋은 답은 아니라고 믿습니다.
       body: 새로운 검색 방식의 품질이 좋아져도 기존 검색 경험이 나빠진다면 적용을 보류했습니다. 높은 분류 점수보다 잘못된 일정이 등록될 가능성을 줄이는 방식을 선택하기도 했습니다. 지표를 개선하는 것만큼 그 지표를 개선하는 이유를 중요하게 생각합니다.
     - title: 개발과 운영을 연결합니다.
-      body: 기능이 정상적으로 동작하는 것에서 그치지 않고, 외부 시스템이 느려지거나 여러 요청이 동시에 들어오는 상황도 고려합니다. 장애를 재현하고 병목의 원인을 찾아 개선하며, 배포와 운영 환경까지 함께 고민합니다.
+      body: 교내 클라우드 운영 과정에서 발견한 불편을 개발로 해결했고, 실무에서는 폐쇄망 배포 절차를 자동화했습니다. 기능이 정상적으로 동작하는 것에서 그치지 않고, 외부 시스템이 느려지거나 여러 요청이 동시에 들어오는 상황도 고려합니다. 장애를 재현하고 병목의 원인을 찾아 개선하며, 배포와 운영 환경까지 함께 고민합니다.
 
 education:
   - title: 단국대학교
@@ -82,7 +82,11 @@ activities:
     period: 2026.03 – 2026.08
     sub: ""
     notes:
-      - 교내 클라우드와 Colab GPU·외부 Jupyter·HTTP API를 하나로 연결하는 플랫폼 설계·구현 (프로젝트 Slink)
+      - 교내 프라이빗 클라우드 SOLID Cloud 운영 및 유지보수 참여, 학생 요청에 따른 VM 생성·삭제 및 컴퓨팅 자원 할당
+      - VM 이미지·볼륨 관리 및 플랫폼 기능을 활용한 스냅샷·백업·복구 지원
+      - Linux 서버·자원 상태 점검, SSH 접속 장애 대응 및 Security Group·방화벽 설정
+      - Shell·Python 운영 스크립트 작성, 사용자 문의 대응 및 사용 가이드·운영 문서 작성
+      - 운영 중 발견한 GPU 부족과 환경 설정의 불편을 해결하기 위해 교내 클라우드와 Colab GPU·외부 Jupyter·HTTP API를 연결하는 Slink 기획·개발
   - title: ASIASIM Summer School 2026
     period: 2026.07.12 – 07.25
     sub: Asia Simulation Federation · 베이항대학교 항저우 국제캠퍼스
@@ -98,9 +102,9 @@ skills:
   - group: Database
     items: [PostgreSQL, pgvector, MongoDB, OpenSearch]
   - group: Infra · CI/CD
-    items: [AWS (EC2 · RDS), Docker, Kubernetes, GitHub Actions, GitLab CI, Jenkins, Nexus, Harbor, Trivy]
+    items: [AWS (EC2 · RDS), Linux, Shell, Docker, Kubernetes, Kustomize, GitHub Actions, GitLab CI, Jenkins, Nexus, Harbor, Trivy]
   - group: Observability
-    items: [OpenTelemetry, Prometheus, Grafana]
+    items: [OpenTelemetry, Prometheus, Grafana, Tempo]
   - group: AI · LLM
     items: [Gemini (Vertex AI), OpenAI API, Voyage AI, Upstage API, Ollama]
 
@@ -154,6 +158,7 @@ experience:
           - 3개 서버에 걸친 콘텐츠 마당 6개 게시판 백엔드 설계·구현, 운영시스템이 두 포털을 저장 없이 관리하도록 중계 API 구현
           - 이미지를 고정 URL + 재사용 서명 URL + WebP 반응형 파생으로 바꾸고 변환을 백그라운드로 분리해 저장 시간 **최대 53초 → 약 5초**
           - "구축한 플랫폼으로 진행된 2026 전남광주 기업 AX 혁신챌린지(2026.11, 13팀 39명) 기술 멘토로 MLOps 도구 사용법을 교육, 멘토링한 팀 **최우수상** 수상"
+          - 사내와 동일한 버전의 Harbor에서 Trivy 동작 10개 항목을 재현하고, 스캔 완료 후 배포 여부를 판단하도록 CI/CD 개선
         details:
           - title: 콘텐츠 이미지 최적화
             problem: 응답마다 1시간짜리 서명 URL을 새로 만들어 새로고침할 때마다 원본 이미지를 다시 받았고, 리사이징·WebP가 없었습니다. 비공개로 바꾼 글의 이미지는 새 접근을 막아야 했습니다.
@@ -303,12 +308,13 @@ projects:
         caption: Relay와 Agent, DNS 응답기의 구성.
     details:
       - title: 흩어진 자원을 하나로 연결
-        problem: 학생들은 서비스를 만들어도 매번 바뀌는 내부 주소를 전달해야 했고, GPU가 부족하면 외부 자원을 개인 환경에서 따로 써야 해 개발보다 환경 구축에 더 오랜 시간을 썼습니다.
+        problem: SOLID Cloud 운영 및 사용자 지원 과정에서 학생들이 GPU 부족으로 외부 컴퓨팅 환경을 별도로 활용하고, 접속 주소와 개발 환경을 개별적으로 관리해야 하는 불편을 발견했습니다. 서비스를 만들어도 매번 바뀌는 내부 주소를 전달해야 했습니다.
         solution:
           - 외부 자원을 들여오는 기능과 내부 서비스를 내보내는 기능을 각각 만든 뒤, 두 기능의 연결 구조가 같다는 점을 발견해 하나의 모델로 통합
           - 내부 도메인 이름을 해석하는 DNS 응답기를 직접 구현해, 바뀌는 주소 대신 고정된 이름으로 접근하도록 구성
           - 주소 발급, 접근 권한, 사용 기간을 한 곳에서 관리
-        result: 학생들이 환경 설정 대신 개발과 실습에 집중할 수 있게 됨
+          - Agent-Relay 구조와 Reverse Tunnel을 구현하고, Polling 방식을 WebSocket Push로 전환
+        result: 흩어진 컴퓨팅 자원을 일관된 방식으로 연결하고 관리할 수 있는 환경 구축
 
   - slug: danspec
     title: DANSPEC
