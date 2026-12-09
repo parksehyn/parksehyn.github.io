@@ -3,12 +3,11 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import YAML from 'yaml';
 import * as simpleIcons from 'simple-icons';
+import { loadResume, variantArgument } from './variants.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const out = join(root, 'dist');
-const data = YAML.parse(readFileSync(join(root, 'data/resume.yml'), 'utf8'));
+const { out, data } = loadResume(root, variantArgument(process.argv.slice(2)));
 const css = readFileSync(join(root, 'src/style.css'), 'utf8');
 
 /* ---------- helpers ---------- */

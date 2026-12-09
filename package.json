@@ -4,10 +4,15 @@
   "type": "module",
   "scripts": {
     "build": "node src/build.mjs",
-    "preview": "node src/build.mjs && npx --yes serve dist"
+    "preview": "node src/build.mjs && npx --yes serve dist",
+    "pdf": "node src/pdf.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "simple-icons": "13.21.0",
     "yaml": "2.5.1"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
   }
 }
